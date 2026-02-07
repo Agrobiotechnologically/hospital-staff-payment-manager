@@ -1,0 +1,137 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Staff Payment Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="paywall" class="paywall hidden" aria-live="polite">
+    <div class="paywall-card">
+      <h1>Payment Required</h1>
+      <p>To access this system, please pay <strong>2 USDT</strong> to the Binance account:</p>
+      <div class="paywall-id">1099022797</div>
+      <p class="paywall-note">This demo stores access locally and does not verify payment yet.</p>
+      <div class="paywall-actions">
+        <button id="paidBtn" class="btn primary">I have paid</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Hospital Staff Payment Manager</h1>
+        <p>Manage staff roles, pay rates, hours, and payroll in one responsive dashboard.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span id="staffCount">0</span>
+          <span>Staff</span>
+        </div>
+        <div class="stat">
+          <span id="payrollTotal">$0</span>
+          <span>Current Payroll</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Staff List</h2>
+        <div class="panel-actions">
+          <button id="addStaffBtn" class="btn primary">Add Staff</button>
+          <button id="exportBtn" class="btn">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="staff-table" aria-describedby="staff list">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Annual Pay (USD)</th>
+              <th>Hourly (Auto)</th>
+              <th>Shift Start</th>
+              <th>Shift End</th>
+              <th>Hours</th>
+              <th>Payroll</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="staffBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Payroll Calculator</h2>
+      </div>
+      <div class="calculator">
+        <div>
+          <label>Assumed Work Hours / Year</label>
+          <input id="annualHours" type="number" min="1000" max="3000" step="1" value="2080" />
+        </div>
+        <div>
+          <label>Default Shift Window</label>
+          <div class="shift-window">
+            <input id="defaultStart" type="time" value="08:00" />
+            <span>to</span>
+            <input id="defaultEnd" type="time" value="17:00" />
+          </div>
+        </div>
+        <div>
+          <label>Notes</label>
+          <p class="muted">Payroll uses annual pay / yearly hours to estimate hourly pay, then multiplies by shift hours.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Staff</h3>
+        <button id="closeModal" class="btn ghost">Close</button>
+      </div>
+      <form id="staffForm">
+        <div class="form-grid">
+          <label>
+            Name
+            <input id="nameInput" type="text" required />
+          </label>
+          <label>
+            Role
+            <select id="roleInput" required></select>
+          </label>
+          <label>
+            Annual Pay (USD)
+            <input id="payInput" type="number" min="40000" max="80000" step="100" required />
+          </label>
+          <label>
+            Shift Start
+            <input id="startInput" type="time" required />
+          </label>
+          <label>
+            Shift End
+            <input id="endInput" type="time" required />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="deleteBtn" class="btn danger hidden">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+    <p>Built by <strong>CYBERSPACE1O1</strong></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
+
